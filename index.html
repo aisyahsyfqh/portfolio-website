@@ -95,12 +95,12 @@
     }
 
     /* Hero */
-    .hero { padding: 88px 0 80px; }
+    .hero { padding: 64px 0 68px; }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.35fr 0.8fr;
+      grid-template-columns: 1.4fr 0.72fr;
       align-items: center;
-      gap: 60px;
+      gap: 48px;
     }
     .eyebrow {
       color: var(--primary);
@@ -157,6 +157,27 @@
       object-position: center;
       border-radius: 8px;
     }
+    .hero-tagline { margin-bottom: 24px; }
+    .hero-about {
+      max-width: 610px;
+      padding: 17px 19px;
+      margin-bottom: 20px;
+      border-left: 3px solid var(--soft-blue);
+      border-radius: 0 8px 8px 0;
+      background: rgba(220, 234, 244, 0.48);
+    }
+    .hero-about-label {
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.7px;
+      margin-bottom: 7px;
+    }
+    .hero-about p { color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .hero-skills { max-width: 650px; margin-bottom: 24px; }
+    .hero-skills .skill-list { gap: 7px; }
+    .hero-skills .skill-tag { padding: 7px 11px; font-size: 10px; }
+    .hero-buttons { margin-top: 2px; }
 
     /* About and skills */
     .about { background: var(--white); }
@@ -351,8 +372,10 @@
         gap: 15px;
       }
       .nav-links.show { display: flex; }
-      .hero { padding: 60px 0; }
-      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .hero { padding: 48px 0 55px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 26px; }
+      .hero-about { padding: 14px 15px; }
+      .hero-skills .skill-tag { font-size: 10px; }
       .profile-frame { width: 260px; margin: 0; }
       .profile-photo { height: 320px; }
       .project-grid, .award-grid { grid-template-columns: 1fr; }
@@ -368,7 +391,6 @@
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#experience">Experience</a></li>
@@ -385,11 +407,26 @@
         <div>
           <div class="eyebrow">HELLO, I'M AISYAH SYAFIQAH</div>
           <h1>Aisyah's <span>Portfolio.</span></h1>
-          <p class="hero-copy">
+          <p class="hero-copy hero-tagline">
             A space to showcase my journey, creativity and projects.
           </p>
-          <div class="button-row">
-            <a class="button button-primary" href="#projects">View My Work</a>
+          <div class="hero-about">
+            <div class="hero-about-label">A LITTLE ABOUT ME</div>
+            <p>I'm currently pursuing a Bachelor's Degree in Computer Science (Mobile Computing) at Universiti Malaysia Terengganu. With a background in Business Information Systems, I enjoy combining creativity and technology to design interfaces and develop meaningful digital solutions.</p>
+          </div>
+          <div class="hero-skills">
+            <div class="hero-about-label">WHAT I EXPLORE</div>
+            <div class="skill-list">
+              <span class="skill-tag">UI/UX Design</span>
+              <span class="skill-tag">Web Development</span>
+              <span class="skill-tag">Mobile Application Development</span>
+              <span class="skill-tag">Creative Multimedia Design</span>
+              <span class="skill-tag">Database Management</span>
+              <span class="skill-tag">Teamwork &amp; Collaboration</span>
+            </div>
+          </div>
+          <div class="button-row hero-buttons">
+            <a class="button button-primary" href="#projects">Explore My Work</a>
             <a class="button button-secondary" href="#contact">Contact Me</a>
           </div>
         </div>
@@ -400,36 +437,10 @@
       </div>
     </section>
 
-    <!-- ABOUT ME + SKILLS -->
-    <section class="about" id="about">
-      <div class="container">
-        <div class="section-label">01 / A LITTLE ABOUT ME</div>
-        <h2 class="section-title">Where technology meets thoughtful design.</h2>
-        <p class="about-copy">
-          I'm currently pursuing a Bachelor's Degree in Computer Science (Mobile Computing)
-          at Universiti Malaysia Terengganu. With a background in Business Information Systems,
-          I enjoy combining creativity and technology to design interfaces and develop digital
-          solutions. I'm always eager to explore new ideas, learn new skills and improve my abilities.
-        </p>
-
-        <h3 class="subheading">Skills</h3>
-        <div class="skill-list">
-          <span class="skill-tag">UI/UX Design</span>
-          <span class="skill-tag">Web Development</span>
-          <span class="skill-tag">Mobile Application Development</span>
-          <span class="skill-tag">Database Management</span>
-          <span class="skill-tag">Creative Multimedia Design</span>
-          <span class="skill-tag">Programming</span>
-          <span class="skill-tag">Communication Skills</span>
-          <span class="skill-tag">Teamwork &amp; Collaboration</span>
-        </div>
-      </div>
-    </section>
-
     <!-- EXACTLY SIX PROJECTS -->
     <section class="projects" id="projects">
       <div class="container">
-        <div class="section-label">02 / SELECTED PROJECTS</div>
+        <div class="section-label">01 / SELECTED PROJECTS</div>
         <h2 class="section-title">My Academic Projects</h2>
         <p class="section-intro">
           Here are some of the academic projects I have worked on throughout my studies,
@@ -515,7 +526,7 @@
     <!-- EDUCATION -->
     <section class="education" id="education">
       <div class="container">
-        <div class="section-label">03 / EDUCATION</div>
+        <div class="section-label">02 / EDUCATION</div>
         <h2 class="section-title">My Education</h2>
         <div class="timeline">
           <article class="timeline-item">
@@ -536,7 +547,7 @@
     <!-- EXPERIENCE -->
     <section class="experience" id="experience">
       <div class="container">
-        <div class="section-label">04 / EXPERIENCE</div>
+        <div class="section-label">03 / EXPERIENCE</div>
         <h2 class="section-title">Work Experience</h2>
 
         <article class="experience-card">
@@ -565,7 +576,7 @@
     <!-- AWARDS AND CERTIFICATIONS -->
     <section class="awards" id="awards">
       <div class="container">
-        <div class="section-label">05 / ACHIEVEMENTS</div>
+        <div class="section-label">04 / ACHIEVEMENTS</div>
         <h2 class="section-title">Awards &amp; Certifications</h2>
 
         <h3 class="subheading">Awards</h3>
@@ -598,7 +609,7 @@
     <!-- CONTACT -->
     <section class="contact" id="contact">
       <div class="container">
-        <div class="section-label">06 / LET'S CONNECT</div>
+        <div class="section-label">05 / LET'S CONNECT</div>
         <h2 class="section-title">Good experiences begin with a conversation.</h2>
         <p class="section-intro">
           I'm always open to internship opportunities, collaborations and new experiences.
