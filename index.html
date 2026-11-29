@@ -6,6 +6,497 @@
   <meta name="description" content="Personal portfolio of Nor Aisyah Syafiqah binti Mohd Zahib, Computer Science (Mobile Computing) student at Universiti Malaysia Terengganu.">
   <title>Aisyah Syafiqah | Personal Portfolio</title>
   <style>
+    :root {
+      --background: #F5F9FC;
+      --light-blue: #DCEAF4;
+      --soft-blue: #A9C8DF;
+      --primary: #426783;
+      --navy: #263746;
+      --white: #FFFFFF;
+      --muted: #647789;
+      --border: #E4EDF3;
+      --shadow: 0 12px 30px rgba(38, 55, 70, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body {
+      background: var(--background);
+      color: var(--navy);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(1120px, 88%); margin: 0 auto; }
+    section { padding: 82px 0; }
+    .section-label {
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 13px;
+    }
+    .section-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(28px, 4vw, 39px);
+      line-height: 1.2;
+      margin-bottom: 17px;
+    }
+    .section-intro {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 34px;
+    }
+
+    /* Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(245, 249, 252, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .navbar {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 12px;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero { padding: 64px 0 68px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.72fr;
+      align-items: center;
+      gap: 48px;
+    }
+    .eyebrow {
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 17px;
+    }
+    .hero h1 {
+      max-width: 680px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(37px, 5.2vw, 55px);
+      line-height: 1.13;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--primary); }
+    .hero-copy {
+      max-width: 570px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 27px;
+    }
+    .button-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 19px;
+      border: 1px solid var(--primary);
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--primary); color: var(--white); }
+    .button-primary:hover { background: var(--navy); }
+    .button-secondary { color: var(--primary); background: transparent; }
+    .button-secondary:hover { background: var(--light-blue); }
+    .profile-frame {
+      width: min(100%, 310px);
+      margin-left: auto;
+      padding: 13px;
+      border-radius: 12px;
+      background: var(--light-blue);
+    }
+    .profile-photo {
+      width: 100%;
+      height: 380px;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 8px;
+    }
+    .hero-tagline { margin-bottom: 24px; }
+    .hero-about {
+      max-width: 610px;
+      padding: 17px 19px;
+      margin-bottom: 20px;
+      border-left: 3px solid var(--soft-blue);
+      border-radius: 0 8px 8px 0;
+      background: rgba(220, 234, 244, 0.48);
+    }
+    .hero-about-label {
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.7px;
+      margin-bottom: 7px;
+    }
+    .hero-about p { color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .hero-skills { max-width: 650px; margin-bottom: 24px; }
+    .hero-skills .skill-list { gap: 7px; }
+    .hero-skills .skill-tag { padding: 7px 11px; font-size: 10px; }
+    .hero-buttons { margin-top: 2px; }
+
+    /* About and skills */
+    .about { background: var(--white); }
+    .about-copy {
+      max-width: 850px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+    .subheading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      margin: 28px 0 15px;
+    }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-tag {
+      display: inline-flex;
+      padding: 8px 15px;
+      border-radius: 30px;
+      background: var(--light-blue);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Projects Section */
+    .projects { background: var(--white); }
+
+    /* Project cards */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 21px;
+    }
+    .project-card {
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .project-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .project-image {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 15px;
+      background: var(--light-blue);
+      color: var(--primary);
+      text-align: center;
+      font-size: 12px;
+    }
+    .project-image img { width: 100%; height: 100%; object-fit: cover; }
+    .project-body { padding: 20px; }
+    .project-category {
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .project-body h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      line-height: 1.3;
+      margin: 8px 0;
+    }
+    .project-body p { color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+    .project-tools { color: var(--primary); font-size: 11px; margin-bottom: 13px; }
+    .details-button {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .project-details {
+      display: none;
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .project-details.open { display: block; }
+
+    /* Education */
+    .education { background: var(--white); }
+    .timeline { margin-left: 8px; padding-left: 27px; border-left: 2px solid var(--soft-blue); }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 18px;
+      padding: 21px 23px;
+      border-radius: 8px;
+      background: var(--background);
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      top: 26px;
+      left: -35px;
+      width: 13px;
+      height: 13px;
+      border: 3px solid var(--white);
+      border-radius: 50%;
+      background: var(--primary);
+    }
+    .period {
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+    .timeline-item h3, .experience-card h3 {
+      margin: 6px 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+    }
+    .timeline-item p, .experience-card p { color: var(--muted); font-size: 13px; }
+
+/* Experience */
+.experience {
+  background: var(--background);
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.experience-card {
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.experience-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(38, 55, 70, 0.12);
+}
+
+.experience-image {
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+  background: var(--light-blue);
+}
+
+.experience-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.experience-card:hover .experience-image img {
+  transform: scale(1.04);
+}
+
+.experience-content {
+  padding: 23px;
+}
+
+.experience-card .period {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.experience-card h3 {
+  margin-bottom: 9px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.experience-card .company {
+  margin-bottom: 13px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.experience-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+  .experience-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .experience-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-image {
+    height: 230px;
+  }
+}
+    /* Beyond Academics */
+    .beyond { background: var(--white); }
+    .beyond-category { margin-top: 48px; }
+    .beyond-number {
+      display: block;
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .beyond-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      line-height: 1.3;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .beyond-description {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 22px;
+      max-width: 700px;
+    }
+    .beyond-grid,
+    .beyond-text-grid,
+    .beyond-awards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+    .beyond-card {
+      overflow: hidden;
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .beyond-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+    .beyond-image {
+      height: 210px;
+      overflow: hidden;
+      background: var(--light-blue);
+    }
+    .beyond-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.3s ease;
+    }
+    .beyond-card:hover .beyond-image img { transform: scale(1.04); }
+    .beyond-content { padding: 21px; }
+    .beyond-tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .beyond-content h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      line-height: 1.4;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+    .beyond-content p,
+    .beyond-text-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .beyond-meta {
+      display: block;
+      margin-top: 12px;
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .beyond-text-card {
+      padding: 23px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--background);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .beyond-text-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .beyond-icon {
+      width: 43px;
+      height: 43px;
+      display: flex;
+      align-items: center;
       justify-content: center;
       margin-bottom: 15px;
       border-radius: 10px;
@@ -90,6 +581,9 @@
 
     @media (max-width: 900px) {
       .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .beyond-grid, .beyond-text-grid, .beyond-awards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
       .hero-grid { gap: 35px; }
     }
     @media (max-width: 680px) {
@@ -125,7 +619,6 @@
       .beyond-category { margin-top: 38px; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
-
   </style>
 </head>
 <body>
@@ -372,24 +865,23 @@
 
     <p class="section-intro">
       A collection of my co-curricular involvement,
-      programmes, activities, courses and experiences.
+      programmes, activities, courses and experiences
+      beyond the classroom.
     </p>
 
     <!-- 01 CO-CURRICULAR ACTIVITIES -->
-<div class="beyond-category">
+    <div class="beyond-category">
 
-  <span class="beyond-number">
-    01 / CO-CURRICULAR ACTIVITIES
-  </span>
+      <span class="beyond-number">01 / CO-CURRICULAR ACTIVITIES</span>
 
-  <h3 class="beyond-heading">
-    Co-Curricular Activities
-  </h3>
+      <h3 class="beyond-heading">
+        Co-Curricular Activities
+      </h3>
 
-  <p class="beyond-description">
-    My involvement in student organisations,
-    committees and leadership activities.
-  </p>
+      <p class="beyond-description">
+        My involvement in student organisations,
+        committees and leadership activities.
+      </p>
 
       <div class="beyond-grid">
 
@@ -460,6 +952,8 @@
     <!-- 02 PROGRAMMES & ACTIVITIES -->
     <div class="beyond-category">
 
+      <span class="beyond-number">02 / PROGRAMMES &amp; ACTIVITIES</span>
+
       <h3 class="beyond-heading">
         Programmes &amp; Activities
       </h3>
@@ -516,6 +1010,8 @@
     <!-- 03 COURSES & TRAINING -->
     <div class="beyond-category">
 
+      <span class="beyond-number">03 / COURSES &amp; TRAINING</span>
+
       <h3 class="beyond-heading">
         Courses &amp; Training
       </h3>
@@ -571,6 +1067,8 @@
 
     <!-- 04 AWARDS & ACHIEVEMENTS -->
     <div class="beyond-category">
+
+      <span class="beyond-number">04 / AWARDS &amp; ACHIEVEMENTS</span>
 
       <h3 class="beyond-heading">
         Awards &amp; Achievements
