@@ -836,6 +836,90 @@
     height: 210px;
   }
 }
+    
+/* AWARDS & ACHIEVEMENTS */
+
+.award-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.award-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  overflow: hidden;
+}
+
+.award-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 22px;
+}
+
+.gold-icon {
+  background: #FFF4D6;
+  color: #C49A35;
+}
+
+.bronze-icon {
+  background: #F5E8E0;
+  color: #A66A45;
+}
+
+.first-icon {
+  background: #DCEAF4;
+  color: #426783;
+}
+
+.award-rank {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #7892A7;
+  margin-bottom: 12px;
+}
+
+.award-card h3 {
+  font-size: 17px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.award-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  flex-grow: 1;
+}
+
+.award-card .beyond-meta {
+  margin-top: 20px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .award-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .award-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .award-card {
+    padding: 24px;
+  }
+}
+
 
   </style>
 </head>
@@ -1484,44 +1568,91 @@
 
 
     <!-- 04 AWARDS & ACHIEVEMENTS -->
-    <div class="beyond-category">
+   
+<!-- 04 AWARDS & ACHIEVEMENTS -->
+<div class="beyond-category">
 
-      <span class="beyond-number">04 / AWARDS &amp; ACHIEVEMENTS</span>
+  <span class="beyond-number">04 / AWARDS &amp; ACHIEVEMENTS</span>
 
-      <h3 class="beyond-heading">
-        Awards &amp; Achievements
-      </h3>
+  <h3 class="beyond-heading">
+    Awards &amp; Achievements
+  </h3>
 
-      <p class="beyond-description">
-        Recognition and achievements throughout
-        my academic and co-curricular journey.
+  <p class="beyond-description">
+    Recognition and achievements earned through
+    innovation projects, competitions and personal accomplishments.
+  </p>
+
+  <div class="beyond-text-grid award-grid">
+
+    <!-- 1. Gold Award -->
+    <article class="beyond-text-card award-card">
+
+      <div class="award-icon gold-icon">
+        <i class="fas fa-trophy"></i>
+      </div>
+
+      <span class="award-rank">01 / GOLD AWARD</span>
+
+      <h3>Innovation Project Competition</h3>
+
+      <p>
+        Recognised with a Gold Award for an innovative
+        project developed through creativity and problem-solving.
       </p>
 
-      <div class="beyond-awards">
+      <span class="beyond-meta">
+        Gold Award
+      </span>
 
-        <article class="beyond-award">
-          <div class="award-icon">🏆</div>
-          <h3>Gold Award Recipient</h3>
-          <p>Innovation Project Competition</p>
-        </article>
+    </article>
 
-        <article class="beyond-award">
-          <div class="award-icon">🥉</div>
-          <h3>Bronze Award Recipient</h3>
-          <p>Innovation Product Launching</p>
-        </article>
+    <!-- 2. Bronze Award -->
+    <article class="beyond-text-card award-card">
 
-        <article class="beyond-award">
-          <div class="award-icon">🥇</div>
-          <h3>First Place Recipient</h3>
-          <p>English Fun Season Competition</p>
-        </article>
-
+      <div class="award-icon bronze-icon">
+        <i class="fas fa-medal"></i>
       </div>
-    </div>
+
+      <span class="award-rank">02 / BRONZE AWARD</span>
+
+      <h3>Innovation Product Launching</h3>
+
+      <p>
+        Received a Bronze Award in recognition of
+        participation in an innovation product launching competition.
+      </p>
+
+      <span class="beyond-meta">
+        Bronze Award
+      </span>
+
+    </article>
+
+    <!-- 3. First Place -->
+    <article class="beyond-text-card award-card">
+
+      <div class="award-icon first-icon">
+        <i class="fas fa-award"></i>
+      </div>
+
+      <span class="award-rank">03 / FIRST PLACE</span>
+
+      <h3>English Fun Season Competition</h3>
+
+      <p>
+        Achieved first place in the English Fun Season
+        Competition.
+      </p>
+
+      <span class="beyond-meta">
+        First Place
+      </span>
+
+    </article>
 
   </div>
-</section>
+</div>
 
 
     <!-- CONTACT -->
