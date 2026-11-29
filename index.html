@@ -914,6 +914,211 @@
 
 }
 
+
+    /* FINAL MOBILE LAYOUT: DESKTOP-STYLE HERO + TWO-COLUMN CARDS */
+    @media (max-width: 680px) {
+      /* Keep the Home / Hero composition side-by-side like desktop */
+      .hero {
+        padding: 34px 0 42px;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.45fr) minmax(105px, 0.75fr) !important;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .hero-grid > div:first-child {
+        min-width: 0;
+      }
+
+      .hero h1 {
+        font-size: clamp(23px, 6.4vw, 34px);
+        line-height: 1.08;
+        margin-bottom: 11px;
+      }
+
+      .hero-copy {
+        font-size: 10px;
+        line-height: 1.5;
+        margin-bottom: 12px;
+      }
+
+      .hero-about {
+        padding: 9px 10px;
+        margin-bottom: 11px;
+        border-left-width: 2px;
+      }
+
+      .hero-about-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+        margin-bottom: 4px;
+      }
+
+      .hero-about p {
+        font-size: 9px;
+        line-height: 1.45;
+      }
+
+      .hero-skills {
+        margin-bottom: 12px;
+      }
+
+      .hero-skills .skill-list {
+        gap: 4px;
+      }
+
+      .hero-skills .skill-tag {
+        padding: 4px 6px;
+        font-size: 8px;
+        line-height: 1.25;
+      }
+
+      .hero-buttons {
+        gap: 6px;
+      }
+
+      .hero-buttons .button {
+        min-height: 30px;
+        padding: 6px 8px;
+        font-size: 8px;
+      }
+
+      .profile-frame {
+        width: 100%;
+        max-width: none;
+        padding: 6px;
+        margin: 0;
+        border-radius: 9px;
+      }
+
+      .profile-photo {
+        width: 100%;
+        height: clamp(145px, 43vw, 230px);
+        object-fit: cover;
+        border-radius: 6px;
+      }
+
+      /* Two cards per row across card-based sections */
+      .project-grid,
+      .experience-grid,
+      .beyond-grid,
+      .beyond-text-grid,
+      .programme-grid,
+      .course-grid,
+      .beyond-awards,
+      .award-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 11px;
+      }
+
+      .project-image {
+        height: 112px;
+        padding: 7px;
+      }
+
+      .project-body,
+      .experience-content,
+      .beyond-content,
+      .beyond-text-card,
+      .award-card {
+        padding: 11px;
+      }
+
+      .project-category,
+      .beyond-tag,
+      .period {
+        font-size: 8px;
+        letter-spacing: 0.4px;
+      }
+
+      .project-body h3,
+      .experience-card h3,
+      .beyond-content h3,
+      .beyond-text-card h3 {
+        font-size: 12px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+
+      .project-body p,
+      .project-tools,
+      .experience-description,
+      .beyond-content p,
+      .beyond-text-card p,
+      .beyond-meta {
+        font-size: 9px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+      }
+
+      .details-button {
+        font-size: 9px;
+      }
+
+      .experience-image,
+      .beyond-image {
+        height: 112px;
+      }
+
+      .programme-image,
+      .course-image {
+        height: 105px;
+        margin-bottom: 9px;
+      }
+
+      .beyond-text-card h3 {
+        margin-bottom: 6px;
+      }
+
+      .award-card {
+        min-height: 135px;
+      }
+
+      .award-icon {
+        font-size: 20px;
+        margin-bottom: 10px;
+      }
+
+      .award-card h3 {
+        font-size: 11px;
+        line-height: 1.35;
+        margin-bottom: 6px;
+      }
+
+      .award-card p {
+        font-size: 9px;
+        line-height: 1.4;
+      }
+
+      /* Education remains a readable full-width timeline */
+      .timeline-item {
+        width: 100%;
+      }
+    }
+
+    /* Very narrow phones: retain two columns, but tighten spacing further */
+    @media (max-width: 380px) {
+      .container { width: 92%; }
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.35fr) minmax(96px, 0.75fr) !important;
+        gap: 8px;
+      }
+      .hero h1 { font-size: 22px; }
+      .hero-about p { font-size: 8px; }
+      .hero-skills .skill-tag { font-size: 7px; padding: 3px 5px; }
+      .hero-buttons .button { font-size: 7px; padding: 5px 6px; }
+      .project-grid,
+      .experience-grid,
+      .beyond-grid,
+      .beyond-text-grid,
+      .programme-grid,
+      .course-grid,
+      .beyond-awards,
+      .award-grid { gap: 8px; }
+    }
+
   </style>
 </head>
 <body>
