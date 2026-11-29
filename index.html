@@ -299,22 +299,86 @@
     }
     .timeline-item p, .experience-card p { color: var(--muted); font-size: 13px; }
 
-    /* Experience */
-    .experience-card {
-      margin-bottom: 15px;
-      padding: 22px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--white);
-    }
-    .editable-area {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border: 1px dashed var(--soft-blue);
-      border-radius: 5px;
-      color: var(--muted);
-      font-size: 12px;
-    }
+/* Experience */
+.experience {
+  background: var(--background);
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.experience-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 270px;
+  padding: 25px;
+  margin: 0;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.experience-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(38, 55, 70, 0.12);
+}
+
+.experience-card .period {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  line-height: 1.6;
+}
+
+.experience-card h3 {
+  margin: 0 0 9px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--navy);
+}
+
+.experience-card .company {
+  margin-bottom: 15px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.experience-card .experience-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: auto;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .experience-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+  .experience-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-card {
+    min-height: auto;
+  }
+}
+
 
     /* Awards */
     .awards { background: var(--white); }
@@ -544,33 +608,68 @@
     </section>
 
     <!-- EXPERIENCE -->
-    <section class="experience" id="experience">
-      <div class="container">
-        <div class="section-label">03 / EXPERIENCE</div>
-        <h2 class="section-title">Work Experience</h2>
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="container">
 
-        <article class="experience-card">
-          <span class="period">OCTOBER 2026 – PRESENT</span>
-          <h3>MySISWA@JOC Participant (Part-Time)</h3>
-          <p>UMT-GEM</p>
-          <div class="editable-area">Add your responsibilities and achievements here.</div>
-        </article>
+    <div class="section-label">04 / EXPERIENCE</div>
+    <h2 class="section-title">Work Experience</h2>
 
-        <article class="experience-card">
-          <span class="period">JANUARY 2026 – APRIL 2026</span>
-          <h3>Research Assistant (Part-Time)</h3>
-          <p>Terengganu Strategic &amp; Integrity Institute (TSIS)</p>
-          <div class="editable-area">Add your responsibilities and achievements here.</div>
-        </article>
+    <p class="section-intro">
+      My professional experiences and opportunities to learn,
+      contribute and develop new skills.
+    </p>
 
-        <article class="experience-card">
-          <span class="period">AUGUST 2023 – SEPTEMBER 2024</span>
-          <h3>Clinic Assistant</h3>
-          <p>Uniklinik Kuala Terengganu</p>
-          <div class="editable-area">Add your responsibilities and achievements here.</div>
-        </article>
-      </div>
-    </section>
+    <div class="experience-grid">
+
+      <!-- Experience 1 -->
+      <article class="experience-card">
+        <span class="period">OCTOBER 2026 – PRESENT</span>
+
+        <h3>MySISWA@JOC Participant (Part-Time)</h3>
+
+        <p class="company">UMT-GEM</p>
+
+        <p class="experience-description">
+          Participating in the MySISWA@JOC programme
+          and gaining valuable experience through
+          professional and practical activities.
+        </p>
+      </article>
+
+      <!-- Experience 2 -->
+      <article class="experience-card">
+        <span class="period">JANUARY 2026 – APRIL 2026</span>
+
+        <h3>Research Assistant (Part-Time)</h3>
+
+        <p class="company">
+          Terengganu Strategic &amp; Integrity Institute (TSIS)
+        </p>
+
+        <p class="experience-description">
+          Assisted in collecting, organising and managing
+          research data to support research activities.
+        </p>
+      </article>
+
+      <!-- Experience 3 -->
+      <article class="experience-card">
+        <span class="period">AUGUST 2023 – SEPTEMBER 2024</span>
+
+        <h3>Clinic Assistant</h3>
+
+        <p class="company">Uniklinik Kuala Terengganu</p>
+
+        <p class="experience-description">
+          Assisted with purchase orders, delivery tracking,
+          invoice management and insurance claims.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
 
     <!-- AWARDS AND CERTIFICATIONS -->
     <section class="awards" id="awards">
