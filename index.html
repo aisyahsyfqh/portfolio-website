@@ -308,15 +308,10 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
-  align-items: stretch;
 }
 
 .experience-card {
-  display: flex;
-  flex-direction: column;
-  min-height: 270px;
-  padding: 25px;
-  margin: 0;
+  overflow: hidden;
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -329,37 +324,74 @@
   box-shadow: 0 16px 35px rgba(38, 55, 70, 0.12);
 }
 
+.experience-image {
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+  background: var(--light-blue);
+}
+
+.experience-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.experience-card:hover .experience-image img {
+  transform: scale(1.04);
+}
+
+.experience-content {
+  padding: 23px;
+}
+
 .experience-card .period {
-  display: inline-block;
-  margin-bottom: 15px;
+  display: block;
+  margin-bottom: 12px;
   color: var(--primary);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.8px;
-  line-height: 1.6;
 }
 
 .experience-card h3 {
-  margin: 0 0 9px;
+  margin-bottom: 9px;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 19px;
   line-height: 1.4;
-  color: var(--navy);
 }
 
 .experience-card .company {
-  margin-bottom: 15px;
+  margin-bottom: 13px;
   color: var(--primary);
   font-size: 13px;
   font-weight: 600;
 }
 
-.experience-card .experience-description {
+.experience-description {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.8;
-  margin-top: auto;
 }
+
+@media (max-width: 900px) {
+  .experience-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .experience-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-image {
+    height: 230px;
+  }
+}
+
 
 /* Tablet */
 @media (max-width: 900px) {
@@ -607,7 +639,7 @@
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
+   
 <!-- EXPERIENCE -->
 <section class="experience" id="experience">
   <div class="container">
@@ -616,60 +648,72 @@
     <h2 class="section-title">Work Experience</h2>
 
     <p class="section-intro">
-      My professional experiences and opportunities to learn,
-      contribute and develop new skills.
+      A collection of my professional experiences,
+      responsibilities and opportunities to grow.
     </p>
 
     <div class="experience-grid">
 
-      <!-- Experience 1 -->
+      <!-- MySISWA@JOC -->
       <article class="experience-card">
-        <span class="period">OCTOBER 2026 – PRESENT</span>
+        <div class="experience-image">
+          <img src="images/siswa.jpg"
+               alt="MySISWA@JOC experience">
+        </div>
 
-        <h3>MySISWA@JOC Participant (Part-Time)</h3>
-
-        <p class="company">UMT-GEM</p>
-
-        <p class="experience-description">
-          Participating in the MySISWA@JOC programme
-          and gaining valuable experience through
-          professional and practical activities.
-        </p>
+        <div class="experience-content">
+          <span class="period">OCTOBER 2026 – PRESENT</span>
+          <h3>MySISWA@JOC Participant (Part-Time)</h3>
+          <p class="company">UMT-GEM</p>
+          <p class="experience-description">
+            Participating in the MySISWA@JOC programme
+            and gaining valuable practical experience.
+          </p>
+        </div>
       </article>
 
-      <!-- Experience 2 -->
+      <!-- RESEARCH ASSISTANT -->
       <article class="experience-card">
-        <span class="period">JANUARY 2026 – APRIL 2026</span>
+        <div class="experience-image">
+          <img src="images/reserch.jpg"
+               alt="Research Assistant experience">
+        </div>
 
-        <h3>Research Assistant (Part-Time)</h3>
-
-        <p class="company">
-          Terengganu Strategic &amp; Integrity Institute (TSIS)
-        </p>
-
-        <p class="experience-description">
-          Assisted in collecting, organising and managing
-          research data to support research activities.
-        </p>
+        <div class="experience-content">
+          <span class="period">JANUARY 2026 – APRIL 2026</span>
+          <h3>Research Assistant (Part-Time)</h3>
+          <p class="company">
+            Terengganu Strategic &amp; Integrity Institute (TSIS)
+          </p>
+          <p class="experience-description">
+            Assisted in collecting, organising and managing
+            research data to support research activities.
+          </p>
+        </div>
       </article>
 
-      <!-- Experience 3 -->
+      <!-- CLINIC ASSISTANT -->
       <article class="experience-card">
-        <span class="period">AUGUST 2023 – SEPTEMBER 2024</span>
+        <div class="experience-image">
+          <img src="images/clinic.jpg"
+               alt="Clinic Assistant experience">
+        </div>
 
-        <h3>Clinic Assistant</h3>
-
-        <p class="company">Uniklinik Kuala Terengganu</p>
-
-        <p class="experience-description">
-          Assisted with purchase orders, delivery tracking,
-          invoice management and insurance claims.
-        </p>
+        <div class="experience-content">
+          <span class="period">AUGUST 2023 – SEPTEMBER 2024</span>
+          <h3>Clinic Assistant</h3>
+          <p class="company">Uniklinik Kuala Terengganu</p>
+          <p class="experience-description">
+            Assisted with purchase orders, delivery tracking,
+            invoice management and insurance claims.
+          </p>
+        </div>
       </article>
 
     </div>
   </div>
 </section>
+
 
     <!-- AWARDS AND CERTIFICATIONS -->
     <section class="awards" id="awards">
