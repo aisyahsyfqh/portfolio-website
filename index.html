@@ -655,9 +655,7 @@
       .beyond-image { height: 230px; }
       .beyond-category { margin-top: 38px; }
     }
-    /* Awards styles are defined in the dedicated section styles below. */
-
-    /* Contact and footer */
+/* Contact and footer */
     .contact { background: var(--light-blue); text-align: center; }
     .contact .section-intro { margin: 0 auto 25px; }
     .contact-links {
@@ -720,15 +718,205 @@
       .beyond-category { margin-top: 38px; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
+    /* PROGRAMMES & ACTIVITIES GRID */
+.programme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.programme-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.programme-image {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.programme-card h3 {
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.programme-card p {
+  line-height: 1.7;
+  flex-grow: 1;
+}
+
+.programme-card .beyond-meta {
+  margin-top: 16px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .programme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .programme-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .programme-image {
+    height: 210px;
+  }
+}
+    
+/* COURSES & TRAINING */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.course-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.course-image {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.course-card h3 {
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.course-card p {
+  line-height: 1.7;
+  flex-grow: 1;
+}
+
+.course-card .beyond-meta {
+  margin-top: 16px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .course-image {
+    height: 210px;
+  }
+}
+    
+/* AWARDS & ACHIEVEMENTS */
+
+.award-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.award-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  overflow: hidden;
+}
+
+.award-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 22px;
+}
+
+.gold-icon {
+  background: #FFF4D6;
+  color: #C49A35;
+}
+
+.bronze-icon {
+  background: #F5E8E0;
+  color: #A66A45;
+}
+
+.first-icon {
+  background: #DCEAF4;
+  color: #426783;
+}
+
+.award-rank {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #7892A7;
+  margin-bottom: 12px;
+}
+
+.award-card h3 {
+  font-size: 17px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.award-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  flex-grow: 1;
+}
+
+.award-card .beyond-meta {
+  margin-top: 20px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .award-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .award-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .award-card {
+    padding: 24px;
+  }
+}
 
 
-    /* PROGRAMMES, COURSES & AWARDS */
+
+    /* Refined layouts for Programmes, Courses and Awards */
     .programme-grid,
-    .course-grid,
-    .award-grid {
+    .course-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
+      gap: 22px;
       align-items: stretch;
     }
 
@@ -736,7 +924,7 @@
     .course-card {
       display: flex;
       flex-direction: column;
-      overflow: hidden;
+      min-width: 0;
     }
 
     .programme-image,
@@ -744,19 +932,19 @@
       width: 100%;
       height: 190px;
       object-fit: cover;
-      border-radius: 12px;
+      border-radius: 10px;
       margin-bottom: 16px;
     }
 
     .programme-card h3,
     .course-card h3 {
-      line-height: 1.4;
-      margin-bottom: 10px;
+      line-height: 1.45;
+      margin-bottom: 9px;
     }
 
     .programme-card p,
     .course-card p {
-      flex-grow: 1;
+      flex: 1;
     }
 
     .programme-card .beyond-meta,
@@ -764,12 +952,32 @@
       margin-top: 16px;
     }
 
-    /* Awards use icons instead of photos */
+    .awards-section {
+      margin-top: 48px;
+    }
+
+    .award-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
     .award-card {
+      min-width: 0;
+      min-height: 270px;
+      padding: 27px 25px;
       display: flex;
       flex-direction: column;
-      padding: 28px;
-      overflow: hidden;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .award-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
     }
 
     .award-icon {
@@ -778,46 +986,40 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 16px;
-      font-size: 27px;
-      margin-bottom: 22px;
+      border-radius: 15px;
+      font-size: 29px;
+      margin-bottom: 20px;
     }
 
-    .gold-icon {
-      background: #FFF4D6;
-      color: #C49A35;
-    }
-
-    .bronze-icon {
-      background: #F5E8E0;
-      color: #A66A45;
-    }
-
-    .first-icon {
-      background: #DCEAF4;
-      color: #426783;
-    }
+    .gold-icon { background: #FFF4D6; }
+    .bronze-icon { background: #F5E8E0; }
+    .first-icon { background: #DCEAF4; }
 
     .award-rank {
-      color: #7892A7;
-      font-size: 11px;
+      display: block;
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 1.5px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
+    .gold-rank { color: #A98227; }
+    .bronze-rank { color: #A66A45; }
+    .first-rank { color: var(--primary); }
+
     .award-card h3 {
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
       font-size: 17px;
-      line-height: 1.5;
-      margin-bottom: 12px;
+      line-height: 1.45;
+      margin-bottom: 10px;
     }
 
     .award-card p {
-      flex-grow: 1;
-    }
-
-    .award-card .beyond-meta {
-      margin-top: 20px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      margin-top: auto;
     }
 
     @media (max-width: 900px) {
@@ -837,10 +1039,11 @@
 
       .programme-image,
       .course-image {
-        height: 210px;
+        height: 215px;
       }
 
       .award-card {
+        min-height: 235px;
         padding: 24px;
       }
     }
@@ -1214,9 +1417,7 @@
 
       <span class="beyond-number">02 / PROGRAMMES &amp; ACTIVITIES</span>
 
-      <h3 class="beyond-heading">
-        Programmes &amp; Activities
-      </h3>
+      <h3 class="beyond-heading">Programmes &amp; Activities</h3>
 
       <p class="beyond-description">
         University programmes, leadership activities,
@@ -1306,9 +1507,7 @@
 
       <span class="beyond-number">03 / COURSES &amp; TRAINING</span>
 
-      <h3 class="beyond-heading">
-        Courses &amp; Training
-      </h3>
+      <h3 class="beyond-heading">Courses &amp; Training</h3>
 
       <p class="beyond-description">
         Workshops, seminars, technical courses and learning
@@ -1393,52 +1592,47 @@
     </div>
 
     <!-- 04 AWARDS & ACHIEVEMENTS -->
-    <div class="beyond-category">
+    <div class="beyond-category awards-section">
 
       <span class="beyond-number">04 / AWARDS &amp; ACHIEVEMENTS</span>
 
-      <h3 class="beyond-heading">
-        Awards &amp; Achievements
-      </h3>
+      <h3 class="beyond-heading">Awards &amp; Achievements</h3>
 
       <p class="beyond-description">
-        Recognition and achievements earned through
-        innovation projects, competitions and personal accomplishments.
+        Recognition earned through innovation, creativity
+        and personal accomplishments.
       </p>
 
-      <div class="beyond-text-grid award-grid">
+      <div class="award-grid">
 
-        <article class="beyond-text-card award-card">
+        <article class="award-card">
           <div class="award-icon gold-icon" aria-hidden="true">🏆</div>
-          <span class="award-rank">01 / GOLD AWARD</span>
+          <span class="award-rank gold-rank">GOLD AWARD</span>
           <h3>Innovation Project Competition</h3>
           <p>
-            Recognised with a Gold Award for an innovative
-            project developed through creativity and problem-solving.
+            Recognised for an innovative project through
+            creativity and problem-solving.
           </p>
-          <span class="beyond-meta">Gold Award</span>
         </article>
 
-        <article class="beyond-text-card award-card">
+        <article class="award-card">
           <div class="award-icon bronze-icon" aria-hidden="true">🥉</div>
-          <span class="award-rank">02 / BRONZE AWARD</span>
+          <span class="award-rank bronze-rank">BRONZE AWARD</span>
           <h3>Innovation Product Launching</h3>
           <p>
-            Received a Bronze Award in recognition of
-            participation in an innovation product launching competition.
+            Received recognition for an innovation
+            product launching competition.
           </p>
-          <span class="beyond-meta">Bronze Award</span>
         </article>
 
-        <article class="beyond-text-card award-card">
-          <div class="award-icon first-icon" aria-hidden="true">🏅</div>
-          <span class="award-rank">03 / FIRST PLACE</span>
+        <article class="award-card">
+          <div class="award-icon first-icon" aria-hidden="true">🥇</div>
+          <span class="award-rank first-rank">FIRST PLACE</span>
           <h3>English Fun Season Competition</h3>
           <p>
             Achieved first place in the English Fun Season
             Competition.
           </p>
-          <span class="beyond-meta">First Place</span>
         </article>
 
       </div>
