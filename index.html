@@ -782,6 +782,61 @@
     height: 210px;
   }
 }
+    
+/* COURSES & TRAINING */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.course-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.course-image {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.course-card h3 {
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.course-card p {
+  line-height: 1.7;
+  flex-grow: 1;
+}
+
+.course-card .beyond-meta {
+  margin-top: 16px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .course-image {
+    height: 210px;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -1287,61 +1342,145 @@
 </div>
 
     <!-- 03 COURSES & TRAINING -->
-    <div class="beyond-category">
 
-      <span class="beyond-number">03 / COURSES &amp; TRAINING</span>
+<!-- 03 COURSES & TRAINING -->
+<div class="beyond-category">
 
-      <h3 class="beyond-heading">
-        Courses &amp; Training
-      </h3>
+  <span class="beyond-number">03 / COURSES &amp; TRAINING</span>
 
-      <p class="beyond-description">
-        Workshops, seminars, technical courses and
-        learning experiences attended to improve
-        my knowledge and skills.
+  <h3 class="beyond-heading">
+    Courses &amp; Training
+  </h3>
+
+  <p class="beyond-description">
+    Workshops, seminars, technical courses and learning
+    experiences attended to improve my knowledge and skills.
+  </p>
+
+  <div class="beyond-text-grid course-grid">
+
+    <!-- 1. Java Warrior Programming Seminar -->
+    <article class="beyond-text-card course-card">
+      <img
+        src="images/java-warrior.jpg"
+        alt="Java Warrior Programming Seminar"
+        class="course-image"
+      >
+
+      <h3>Java Warrior Programming Seminar</h3>
+
+      <p>
+        Attended a programming seminar to gain additional
+        exposure to Java programming and software development.
       </p>
 
-      <div class="beyond-text-grid">
+      <span class="beyond-meta">
+        Seminar Participant
+      </span>
+    </article>
 
-        <article class="beyond-text-card">
-          <div class="beyond-icon">💻</div>
-          <h3>Java Warrior Programming Workshop</h3>
-          <p>
-            Participated in a programming workshop
-            focused on Java.
-          </p>
-          <span class="beyond-meta">
-            Technical Training
-          </span>
-        </article>
+    <!-- 2. Latihan Asas APM -->
+    <article class="beyond-text-card course-card">
+      <img
+        src="images/latihan-asas-apm.jpg"
+        alt="Latihan Asas APM"
+        class="course-image"
+      >
 
-        <!-- Duplicate this card for other courses -->
-        <article class="beyond-text-card">
-          <div class="beyond-icon">📚</div>
-          <h3>Additional Course</h3>
-          <p>
-            Replace this section with another course,
-            workshop or seminar that you attended.
-          </p>
-          <span class="beyond-meta">
-            Course &amp; Training
-          </span>
-        </article>
+      <h3>Latihan Asas APM</h3>
 
-        <article class="beyond-text-card">
-          <div class="beyond-icon">🏅</div>
-          <h3>Professional Development</h3>
-          <p>
-            Add other verified training and
-            professional development experiences here.
-          </p>
-          <span class="beyond-meta">
-            Skills Development
-          </span>
-        </article>
+      <p>
+        Participated in basic training involving marching
+        exercises and first aid skills.
+      </p>
 
-      </div>
-    </div>
+      <span class="beyond-meta">
+        Training · Diploma
+      </span>
+    </article>
+
+    <!-- 3. Kursus Metodologi APM -->
+    <article class="beyond-text-card course-card">
+      <img
+        src="images/metodologi-apm.jpg"
+        alt="Kursus Metodologi APM"
+        class="course-image"
+      >
+
+      <h3>Kursus Metodologi APM</h3>
+
+      <p>
+        Gained knowledge in first aid, disaster control
+        and safety management.
+      </p>
+
+      <span class="beyond-meta">
+        Training · Diploma
+      </span>
+    </article>
+
+    <!-- 4. Kursus Sajian Ketika Banjir -->
+    <article class="beyond-text-card course-card">
+      <img
+        src="images/sajian-banjir.jpg"
+        alt="Kursus Sajian Ketika Banjir"
+        class="course-image"
+      >
+
+      <h3>Kursus Sajian Ketika Banjir</h3>
+
+      <p>
+        Learned basic food preparation during flood
+        emergencies and disaster logistics management.
+      </p>
+
+      <span class="beyond-meta">
+        Training · Diploma
+      </span>
+    </article>
+
+    <!-- 5. Kursus Bakal Pegawai APM -->
+    <article class="beyond-text-card course-card">
+      <img
+        src="images/bakal-pegawai-apm.jpg"
+        alt="Kursus Bakal Pegawai APM"
+        class="course-image"
+      >
+
+      <h3>Kursus Bakal Pegawai APM</h3>
+
+      <p>
+        Participated in a preparatory course for
+        prospective Civil Defence officers.
+      </p>
+
+      <span class="beyond-meta">
+        Training · Diploma
+      </span>
+    </article>
+
+    <!-- 6. Kursus Asas Rekreasi Luar -->
+    <article class="beyond-text-card course-card">
+      <img
+        src="images/rekreasi-luar.jpg"
+        alt="Kursus Asas Rekreasi Luar"
+        class="course-image"
+      >
+
+      <h3>Kursus Asas Rekreasi Luar Peringkat Negeri Pahang</h3>
+
+      <p>
+        Participated in outdoor recreation training
+        covering camping, knots, survival and safety management.
+      </p>
+
+      <span class="beyond-meta">
+        Training · Diploma
+      </span>
+    </article>
+
+  </div>
+</div>
 
 
     <!-- 04 AWARDS & ACHIEVEMENTS -->
