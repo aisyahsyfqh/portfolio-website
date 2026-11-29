@@ -391,26 +391,147 @@
     height: 230px;
   }
 }
+    /* Beyond Academics */
+    .beyond { background: var(--white); }
+    .beyond-category { margin-top: 48px; }
+    .beyond-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .beyond-description {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 22px;
+      max-width: 700px;
+    }
+    .beyond-grid,
+    .beyond-text-grid,
+    .beyond-awards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+    .beyond-card {
+      overflow: hidden;
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .beyond-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+    .beyond-image {
+      height: 210px;
+      overflow: hidden;
+      background: var(--light-blue);
+    }
+    .beyond-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.3s ease;
+    }
+    .beyond-card:hover .beyond-image img { transform: scale(1.04); }
+    .beyond-content { padding: 21px; }
+    .beyond-tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .beyond-content h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      line-height: 1.4;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+    .beyond-content p,
+    .beyond-text-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .beyond-meta {
+      display: block;
+      margin-top: 12px;
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .beyond-text-card {
+      padding: 23px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--background);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .beyond-text-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .beyond-icon {
+      width: 43px;
+      height: 43px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      background: var(--light-blue);
+      color: var(--primary);
+      font-size: 20px;
+    }
+    .beyond-text-card h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+    .beyond-award {
+      padding: 22px;
+      border-radius: 10px;
+      background: var(--light-blue);
+    }
+    .beyond-award .award-icon {
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+    .beyond-award h3 {
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+    .beyond-award p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
 
-
-/* Tablet */
-@media (max-width: 900px) {
-  .experience-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* Mobile */
-@media (max-width: 680px) {
-  .experience-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .experience-card {
-    min-height: auto;
-  }
-}
-
+    @media (max-width: 900px) {
+      .beyond-grid,
+      .beyond-text-grid,
+      .beyond-awards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 680px) {
+      .beyond-grid,
+      .beyond-text-grid,
+      .beyond-awards {
+        grid-template-columns: 1fr;
+      }
+      .beyond-image { height: 230px; }
+      .beyond-category { margin-top: 38px; }
+    }
 
     /* Awards */
     .awards { background: var(--white); }
@@ -644,7 +765,7 @@
 <section class="experience" id="experience">
   <div class="container">
 
-    <div class="section-label">04 / EXPERIENCE</div>
+    <div class="section-label">03 / EXPERIENCE</div>
     <h2 class="section-title">Work Experience</h2>
 
     <p class="section-intro">
@@ -718,7 +839,7 @@
 <section class="beyond" id="beyond">
   <div class="container">
 
-    <div class="section-label">05 / BEYOND ACADEMICS</div>
+    <div class="section-label">04 / BEYOND ACADEMICS</div>
     <h2 class="section-title">Beyond Academics</h2>
 
     <p class="section-intro">
@@ -988,6 +1109,8 @@
         <a href="#home">Home</a>
         <a href="#projects">Projects</a>
         <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#beyond">Beyond Academics</a>
         <a href="#contact">Contact</a>
         <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
