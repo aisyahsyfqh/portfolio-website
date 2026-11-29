@@ -655,16 +655,7 @@
       .beyond-image { height: 230px; }
       .beyond-category { margin-top: 38px; }
     }
-
-    /* Awards */
-    .awards { background: var(--white); }
-    .award-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-    .award-card { padding: 22px; border-radius: 8px; background: var(--background); }
-    .award-icon { margin-bottom: 10px; font-size: 25px; }
-    .award-card h3 { margin-bottom: 7px; font-size: 14px; }
-    .award-card p { color: var(--muted); font-size: 12px; }
-    .certificate-box { margin-top: 22px; padding: 20px; border-radius: 8px; background: var(--light-blue); }
-    .certificate-box p { color: var(--navy); font-size: 13px; }
+    /* Awards styles are defined in the dedicated section styles below. */
 
     /* Contact and footer */
     .contact { background: var(--light-blue); text-align: center; }
@@ -729,197 +720,130 @@
       .beyond-category { margin-top: 38px; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
-    /* PROGRAMMES & ACTIVITIES GRID */
-.programme-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
 
-.programme-card {
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
 
-.programme-image {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-  border-radius: 12px;
-  margin-bottom: 16px;
-  display: block;
-}
+    /* PROGRAMMES, COURSES & AWARDS */
+    .programme-grid,
+    .course-grid,
+    .award-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
 
-.programme-card h3 {
-  margin-bottom: 10px;
-  line-height: 1.4;
-}
+    .programme-card,
+    .course-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
 
-.programme-card p {
-  line-height: 1.7;
-  flex-grow: 1;
-}
+    .programme-image,
+    .course-image {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
 
-.programme-card .beyond-meta {
-  margin-top: 16px;
-}
+    .programme-card h3,
+    .course-card h3 {
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
 
-/* Tablet */
-@media (max-width: 900px) {
-  .programme-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
+    .programme-card p,
+    .course-card p {
+      flex-grow: 1;
+    }
 
-/* Mobile */
-@media (max-width: 600px) {
-  .programme-grid {
-    grid-template-columns: 1fr;
-  }
+    .programme-card .beyond-meta,
+    .course-card .beyond-meta {
+      margin-top: 16px;
+    }
 
-  .programme-image {
-    height: 210px;
-  }
-}
-    
-/* COURSES & TRAINING */
-.course-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
+    /* Awards use icons instead of photos */
+    .award-card {
+      display: flex;
+      flex-direction: column;
+      padding: 28px;
+      overflow: hidden;
+    }
 
-.course-card {
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
+    .award-icon {
+      width: 58px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      font-size: 27px;
+      margin-bottom: 22px;
+    }
 
-.course-image {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-  border-radius: 12px;
-  margin-bottom: 16px;
-  display: block;
-}
+    .gold-icon {
+      background: #FFF4D6;
+      color: #C49A35;
+    }
 
-.course-card h3 {
-  margin-bottom: 10px;
-  line-height: 1.4;
-}
+    .bronze-icon {
+      background: #F5E8E0;
+      color: #A66A45;
+    }
 
-.course-card p {
-  line-height: 1.7;
-  flex-grow: 1;
-}
+    .first-icon {
+      background: #DCEAF4;
+      color: #426783;
+    }
 
-.course-card .beyond-meta {
-  margin-top: 16px;
-}
+    .award-rank {
+      color: #7892A7;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+    }
 
-/* Tablet */
-@media (max-width: 900px) {
-  .course-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
+    .award-card h3 {
+      font-size: 17px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
 
-/* Mobile */
-@media (max-width: 600px) {
-  .course-grid {
-    grid-template-columns: 1fr;
-  }
+    .award-card p {
+      flex-grow: 1;
+    }
 
-  .course-image {
-    height: 210px;
-  }
-}
-    
-/* AWARDS & ACHIEVEMENTS */
+    .award-card .beyond-meta {
+      margin-top: 20px;
+    }
 
-.award-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
+    @media (max-width: 900px) {
+      .programme-grid,
+      .course-grid,
+      .award-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
 
-.award-card {
-  display: flex;
-  flex-direction: column;
-  padding: 28px;
-  overflow: hidden;
-}
+    @media (max-width: 680px) {
+      .programme-grid,
+      .course-grid,
+      .award-grid {
+        grid-template-columns: 1fr;
+      }
 
-.award-icon {
-  width: 58px;
-  height: 58px;
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 26px;
-  margin-bottom: 22px;
-}
+      .programme-image,
+      .course-image {
+        height: 210px;
+      }
 
-.gold-icon {
-  background: #FFF4D6;
-  color: #C49A35;
-}
-
-.bronze-icon {
-  background: #F5E8E0;
-  color: #A66A45;
-}
-
-.first-icon {
-  background: #DCEAF4;
-  color: #426783;
-}
-
-.award-rank {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  color: #7892A7;
-  margin-bottom: 12px;
-}
-
-.award-card h3 {
-  font-size: 17px;
-  line-height: 1.5;
-  margin-bottom: 12px;
-}
-
-.award-card p {
-  font-size: 14px;
-  line-height: 1.7;
-  flex-grow: 1;
-}
-
-.award-card .beyond-meta {
-  margin-top: 20px;
-}
-
-/* Tablet */
-@media (max-width: 900px) {
-  .award-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-  .award-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .award-card {
-    padding: 24px;
-  }
-}
-
+      .award-card {
+        padding: 24px;
+      }
+    }
 
   </style>
 </head>
@@ -1288,371 +1212,237 @@
     <!-- 02 PROGRAMMES & ACTIVITIES -->
     <div class="beyond-category">
 
-  <span class="beyond-number">02 / PROGRAMMES &amp; ACTIVITIES</span>
+      <span class="beyond-number">02 / PROGRAMMES &amp; ACTIVITIES</span>
 
-  <h3 class="beyond-heading">
-    Programmes &amp; Activities
-  </h3>
+      <h3 class="beyond-heading">
+        Programmes &amp; Activities
+      </h3>
 
-  <p class="beyond-description">
-    University programmes, leadership activities,
-    community involvement and international experiences
-    that I have participated in.
-  </p>
-
-  <div class="beyond-text-grid programme-grid">
-
-    <!-- 1. International Mobility Programme -->
-    <article class="beyond-text-card programme-card">
-      <img
-        src="images/udinus.jpg"
-        alt="International Mobility Programme at UDINUS"
-        class="programme-image"
-      >
-
-      <h3>International Mobility Programme – UDINUS, Indonesia</h3>
-
-      <p>
-        Participated in an international mobility programme,
-        gaining exposure to a university environment in Indonesia.
+      <p class="beyond-description">
+        University programmes, leadership activities,
+        community involvement and international experiences
+        that I have participated in.
       </p>
 
-      <span class="beyond-meta">
-        Participant · Degree
-      </span>
-    </article>
+      <div class="beyond-text-grid programme-grid">
 
-    <!-- 2. Rakan Muda Empower Future Leader -->
-    <article class="beyond-text-card programme-card">
-      <img
-        src="images/rakanmuda.jpg"
-        alt="Rakan Muda Empower Future Leader"
-        class="programme-image"
-      >
+        <article class="beyond-text-card programme-card">
+          <img src="images/udinus.jpg"
+               alt="International Mobility Programme at UDINUS"
+               class="programme-image">
+          <h3>International Mobility Programme – UDINUS, Indonesia</h3>
+          <p>
+            Participated in an international mobility programme,
+            gaining exposure to a university environment in Indonesia.
+          </p>
+          <span class="beyond-meta">Participant · Degree</span>
+        </article>
 
-      <h3>Rakan Muda Empower Future Leader</h3>
+        <article class="beyond-text-card programme-card">
+          <img src="images/rakanmuda.jpg"
+               alt="Rakan Muda Empower Future Leader"
+               class="programme-image">
+          <h3>Rakan Muda Empower Future Leader</h3>
+          <p>
+            Assisted in planning and managing activities
+            for a youth leadership development programme.
+          </p>
+          <span class="beyond-meta">AJK Aktiviti · Degree</span>
+        </article>
 
-      <p>
-        Assisted in planning and managing activities
-        for a youth leadership development programme.
-      </p>
+        <article class="beyond-text-card programme-card">
+          <img src="images/jalinanmesra.jpg"
+               alt="Majlis Jalinan Mesra UMT 2025/2026"
+               class="programme-image">
+          <h3>Majlis Jalinan Mesra UMT 2025/2026</h3>
+          <p>
+            Contributed to multimedia tasks and programme
+            activities during the university event.
+          </p>
+          <span class="beyond-meta">Biro Multimedia · Degree</span>
+        </article>
 
-      <span class="beyond-meta">
-        AJK Aktiviti · Degree
-      </span>
-    </article>
+        <article class="beyond-text-card programme-card">
+          <img src="images/pewariskarisma.jpg"
+               alt="Program Pewaris Karisma"
+               class="programme-image">
+          <h3>Program Pewaris Karisma</h3>
+          <p>
+            Participated in a programme focused on student
+            leadership, character and personal development.
+          </p>
+          <span class="beyond-meta">Participant · Degree</span>
+        </article>
 
-    <!-- 3. Majlis Jalinan Mesra UMT -->
-    <article class="beyond-text-card programme-card">
-      <img
-        src="images/jalinanmesra.jpg"
-        alt="Majlis Jalinan Mesra UMT 2025/2026"
-        class="programme-image"
-      >
+        <article class="beyond-text-card programme-card">
+          <img src="images/bahagi-kasih.jpg"
+               alt="Program Bahagi Kasih Permata"
+               class="programme-image">
+          <h3>Program Bahagi Kasih Permata</h3>
+          <p>
+            Supported a community welfare activity through
+            the preparation and packing of contributions.
+          </p>
+          <span class="beyond-meta">AJK Pembungkusan · Degree</span>
+        </article>
 
-      <h3>Majlis Jalinan Mesra UMT 2025/2026</h3>
+        <article class="beyond-text-card programme-card">
+          <img src="images/kursus-organisasi.jpg"
+               alt="Kursus Pengurusan dan Pemantapan Organisasi"
+               class="programme-image">
+          <h3>Kursus Pengurusan dan Pemantapan Organisasi</h3>
+          <p>
+            Carried out protocol-related responsibilities
+            to support the organisation and coordination of the programme.
+          </p>
+          <span class="beyond-meta">AJK Protokol · Degree</span>
+        </article>
 
-      <p>
-        Contributed to multimedia tasks and programme
-        activities during the university event.
-      </p>
-
-      <span class="beyond-meta">
-        Biro Multimedia · Degree
-      </span>
-    </article>
-
-    <!-- 4. Program Pewaris Karisma -->
-    <article class="beyond-text-card programme-card">
-      <img
-        src="images/pewariskarisma.jpg"
-        alt="Program Pewaris Karisma"
-        class="programme-image"
-      >
-
-      <h3>Program Pewaris Karisma</h3>
-
-      <p>
-        Participated in a programme focused on student
-        leadership, character and personal development.
-      </p>
-
-      <span class="beyond-meta">
-        Participant · Degree
-      </span>
-    </article>
-
-    <!-- 5. Program Bahagi Kasih Permata -->
-    <article class="beyond-text-card programme-card">
-      <img
-        src="images/bahagi-kasih.jpg"
-        alt="Program Bahagi Kasih Permata"
-        class="programme-image"
-      >
-
-      <h3>Program Bahagi Kasih Permata</h3>
-
-      <p>
-        Supported a community welfare activity through
-        the preparation and packing of contributions.
-      </p>
-
-      <span class="beyond-meta">
-        AJK Pembungkusan · Degree
-      </span>
-    </article>
-
-    <!-- 6. Kursus Pengurusan dan Pemantapan Organisasi -->
-    <article class="beyond-text-card programme-card">
-      <img
-        src="images/kursus-organisasi.jpg"
-        alt="Kursus Pengurusan dan Pemantapan Organisasi"
-        class="programme-image"
-      >
-
-      <h3>Kursus Pengurusan dan Pemantapan Organisasi</h3>
-
-      <p>
-        Carried out protocol-related responsibilities
-        to support the organisation and coordination of the programme.
-      </p>
-
-      <span class="beyond-meta">
-        AJK Protokol · Degree
-      </span>
-    </article>
-
-  </div>
-</div>
+      </div>
+    </div>
 
     <!-- 03 COURSES & TRAINING -->
+    <div class="beyond-category">
 
-<!-- 03 COURSES & TRAINING -->
-<div class="beyond-category">
+      <span class="beyond-number">03 / COURSES &amp; TRAINING</span>
 
-  <span class="beyond-number">03 / COURSES &amp; TRAINING</span>
+      <h3 class="beyond-heading">
+        Courses &amp; Training
+      </h3>
 
-  <h3 class="beyond-heading">
-    Courses &amp; Training
-  </h3>
-
-  <p class="beyond-description">
-    Workshops, seminars, technical courses and learning
-    experiences attended to improve my knowledge and skills.
-  </p>
-
-  <div class="beyond-text-grid course-grid">
-
-    <!-- 1. Java Warrior Programming Seminar -->
-    <article class="beyond-text-card course-card">
-      <img
-        src="images/java-warrior.jpg"
-        alt="Java Warrior Programming Seminar"
-        class="course-image"
-      >
-
-      <h3>Java Warrior Programming Seminar</h3>
-
-      <p>
-        Attended a programming seminar to gain additional
-        exposure to Java programming and software development.
+      <p class="beyond-description">
+        Workshops, seminars, technical courses and learning
+        experiences attended to improve my knowledge and skills.
       </p>
 
-      <span class="beyond-meta">
-        Seminar Participant
-      </span>
-    </article>
+      <div class="beyond-text-grid course-grid">
 
-    <!-- 2. Latihan Asas APM -->
-    <article class="beyond-text-card course-card">
-      <img
-        src="images/latihan-asas-apm.jpg"
-        alt="Latihan Asas APM"
-        class="course-image"
-      >
+        <article class="beyond-text-card course-card">
+          <img src="images/java-warrior.jpg"
+               alt="Java Warrior Programming Seminar"
+               class="course-image">
+          <h3>Java Warrior Programming Seminar</h3>
+          <p>
+            Attended a programming seminar to gain additional
+            exposure to Java programming and software development.
+          </p>
+          <span class="beyond-meta">Seminar Participant</span>
+        </article>
 
-      <h3>Latihan Asas APM</h3>
+        <article class="beyond-text-card course-card">
+          <img src="images/latihan-asas-apm.jpg"
+               alt="Latihan Asas APM"
+               class="course-image">
+          <h3>Latihan Asas APM</h3>
+          <p>
+            Participated in basic training involving marching
+            exercises and first aid skills.
+          </p>
+          <span class="beyond-meta">Training · Diploma</span>
+        </article>
 
-      <p>
-        Participated in basic training involving marching
-        exercises and first aid skills.
-      </p>
+        <article class="beyond-text-card course-card">
+          <img src="images/metodologi-apm.jpg"
+               alt="Kursus Metodologi APM"
+               class="course-image">
+          <h3>Kursus Metodologi APM</h3>
+          <p>
+            Gained knowledge in first aid, disaster control
+            and safety management.
+          </p>
+          <span class="beyond-meta">Training · Diploma</span>
+        </article>
 
-      <span class="beyond-meta">
-        Training · Diploma
-      </span>
-    </article>
+        <article class="beyond-text-card course-card">
+          <img src="images/sajian-banjir.jpg"
+               alt="Kursus Sajian Ketika Banjir"
+               class="course-image">
+          <h3>Kursus Sajian Ketika Banjir</h3>
+          <p>
+            Learned basic food preparation during flood
+            emergencies and disaster logistics management.
+          </p>
+          <span class="beyond-meta">Training · Diploma</span>
+        </article>
 
-    <!-- 3. Kursus Metodologi APM -->
-    <article class="beyond-text-card course-card">
-      <img
-        src="images/metodologi-apm.jpg"
-        alt="Kursus Metodologi APM"
-        class="course-image"
-      >
+        <article class="beyond-text-card course-card">
+          <img src="images/bakal-pegawai-apm.jpg"
+               alt="Kursus Bakal Pegawai APM"
+               class="course-image">
+          <h3>Kursus Bakal Pegawai APM</h3>
+          <p>
+            Participated in a preparatory course for
+            prospective Civil Defence officers.
+          </p>
+          <span class="beyond-meta">Training · Diploma</span>
+        </article>
 
-      <h3>Kursus Metodologi APM</h3>
+        <article class="beyond-text-card course-card">
+          <img src="images/rekreasi-luar.jpg"
+               alt="Kursus Asas Rekreasi Luar"
+               class="course-image">
+          <h3>Kursus Asas Rekreasi Luar Peringkat Negeri Pahang</h3>
+          <p>
+            Participated in outdoor recreation training
+            covering camping, knots, survival and safety management.
+          </p>
+          <span class="beyond-meta">Training · Diploma</span>
+        </article>
 
-      <p>
-        Gained knowledge in first aid, disaster control
-        and safety management.
-      </p>
-
-      <span class="beyond-meta">
-        Training · Diploma
-      </span>
-    </article>
-
-    <!-- 4. Kursus Sajian Ketika Banjir -->
-    <article class="beyond-text-card course-card">
-      <img
-        src="images/sajian-banjir.jpg"
-        alt="Kursus Sajian Ketika Banjir"
-        class="course-image"
-      >
-
-      <h3>Kursus Sajian Ketika Banjir</h3>
-
-      <p>
-        Learned basic food preparation during flood
-        emergencies and disaster logistics management.
-      </p>
-
-      <span class="beyond-meta">
-        Training · Diploma
-      </span>
-    </article>
-
-    <!-- 5. Kursus Bakal Pegawai APM -->
-    <article class="beyond-text-card course-card">
-      <img
-        src="images/bakal-pegawai-apm.jpg"
-        alt="Kursus Bakal Pegawai APM"
-        class="course-image"
-      >
-
-      <h3>Kursus Bakal Pegawai APM</h3>
-
-      <p>
-        Participated in a preparatory course for
-        prospective Civil Defence officers.
-      </p>
-
-      <span class="beyond-meta">
-        Training · Diploma
-      </span>
-    </article>
-
-    <!-- 6. Kursus Asas Rekreasi Luar -->
-    <article class="beyond-text-card course-card">
-      <img
-        src="images/rekreasi-luar.jpg"
-        alt="Kursus Asas Rekreasi Luar"
-        class="course-image"
-      >
-
-      <h3>Kursus Asas Rekreasi Luar Peringkat Negeri Pahang</h3>
-
-      <p>
-        Participated in outdoor recreation training
-        covering camping, knots, survival and safety management.
-      </p>
-
-      <span class="beyond-meta">
-        Training · Diploma
-      </span>
-    </article>
-
-  </div>
-</div>
-
+      </div>
+    </div>
 
     <!-- 04 AWARDS & ACHIEVEMENTS -->
-   
-<!-- 04 AWARDS & ACHIEVEMENTS -->
-<div class="beyond-category">
+    <div class="beyond-category">
 
-  <span class="beyond-number">04 / AWARDS &amp; ACHIEVEMENTS</span>
+      <span class="beyond-number">04 / AWARDS &amp; ACHIEVEMENTS</span>
 
-  <h3 class="beyond-heading">
-    Awards &amp; Achievements
-  </h3>
+      <h3 class="beyond-heading">
+        Awards &amp; Achievements
+      </h3>
 
-  <p class="beyond-description">
-    Recognition and achievements earned through
-    innovation projects, competitions and personal accomplishments.
-  </p>
-
-  <div class="beyond-text-grid award-grid">
-
-    <!-- 1. Gold Award -->
-    <article class="beyond-text-card award-card">
-
-      <div class="award-icon gold-icon">
-        <i class="fas fa-trophy"></i>
-      </div>
-
-      <span class="award-rank">01 / GOLD AWARD</span>
-
-      <h3>Innovation Project Competition</h3>
-
-      <p>
-        Recognised with a Gold Award for an innovative
-        project developed through creativity and problem-solving.
+      <p class="beyond-description">
+        Recognition and achievements earned through
+        innovation projects, competitions and personal accomplishments.
       </p>
 
-      <span class="beyond-meta">
-        Gold Award
-      </span>
+      <div class="beyond-text-grid award-grid">
 
-    </article>
+        <article class="beyond-text-card award-card">
+          <div class="award-icon gold-icon" aria-hidden="true">🏆</div>
+          <span class="award-rank">01 / GOLD AWARD</span>
+          <h3>Innovation Project Competition</h3>
+          <p>
+            Recognised with a Gold Award for an innovative
+            project developed through creativity and problem-solving.
+          </p>
+          <span class="beyond-meta">Gold Award</span>
+        </article>
 
-    <!-- 2. Bronze Award -->
-    <article class="beyond-text-card award-card">
+        <article class="beyond-text-card award-card">
+          <div class="award-icon bronze-icon" aria-hidden="true">🥉</div>
+          <span class="award-rank">02 / BRONZE AWARD</span>
+          <h3>Innovation Product Launching</h3>
+          <p>
+            Received a Bronze Award in recognition of
+            participation in an innovation product launching competition.
+          </p>
+          <span class="beyond-meta">Bronze Award</span>
+        </article>
 
-      <div class="award-icon bronze-icon">
-        <i class="fas fa-medal"></i>
+        <article class="beyond-text-card award-card">
+          <div class="award-icon first-icon" aria-hidden="true">🏅</div>
+          <span class="award-rank">03 / FIRST PLACE</span>
+          <h3>English Fun Season Competition</h3>
+          <p>
+            Achieved first place in the English Fun Season
+            Competition.
+          </p>
+          <span class="beyond-meta">First Place</span>
+        </article>
+
       </div>
-
-      <span class="award-rank">02 / BRONZE AWARD</span>
-
-      <h3>Innovation Product Launching</h3>
-
-      <p>
-        Received a Bronze Award in recognition of
-        participation in an innovation product launching competition.
-      </p>
-
-      <span class="beyond-meta">
-        Bronze Award
-      </span>
-
-    </article>
-
-    <!-- 3. First Place -->
-    <article class="beyond-text-card award-card">
-
-      <div class="award-icon first-icon">
-        <i class="fas fa-award"></i>
-      </div>
-
-      <span class="award-rank">03 / FIRST PLACE</span>
-
-      <h3>English Fun Season Competition</h3>
-
-      <p>
-        Achieved first place in the English Fun Season
-        Competition.
-      </p>
-
-      <span class="beyond-meta">
-        First Place
-      </span>
-
-    </article>
-
-  </div>
-</div>
+    </div>
 
 
     <!-- CONTACT -->
