@@ -30,7 +30,7 @@
     button { font: inherit; }
     img { display: block; max-width: 100%; }
     .container { width: min(1120px, 88%); margin: 0 auto; }
-    section { padding: 82px 0; }
+    section { padding: 60px 0; }
     .section-label {
       color: var(--primary);
       font-size: 11px;
@@ -48,7 +48,7 @@
       max-width: 680px;
       color: var(--muted);
       font-size: 14px;
-      margin-bottom: 34px;
+      margin-bottom: 27px;
     }
 
     /* Navigation */
@@ -269,14 +269,14 @@
     .project-details.open { display: block; }
 
     /* Education */
-    .education { background: var(--white); }
+    .education { background: var(--background); }
     .timeline { margin-left: 8px; padding-left: 27px; border-left: 2px solid var(--soft-blue); }
     .timeline-item {
       position: relative;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       padding: 21px 23px;
       border-radius: 8px;
-      background: var(--background);
+      background: var(--white);
     }
     .timeline-item::before {
       content: "";
@@ -303,9 +303,7 @@
     .timeline-item p, .experience-card p { color: var(--muted); font-size: 13px; }
 
 /* Experience */
-.experience {
-  background: var(--background);
-}
+.experience { background: var(--white); }
 
 .experience-grid {
   display: grid;
@@ -395,8 +393,8 @@
   }
 }
     /* Beyond Academics */
-    .beyond { background: var(--white); }
-    .beyond-category { margin-top: 48px; }
+    .beyond { background: var(--background); }
+    .beyond-category { margin-top: 38px; }
     .beyond-number {
       display: block;
       color: var(--primary);
@@ -429,7 +427,7 @@
     }
     .beyond-card {
       overflow: hidden;
-      background: var(--background);
+      background: var(--white);
       border: 1px solid var(--border);
       border-radius: 12px;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -485,7 +483,7 @@
       padding: 23px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      background: var(--background);
+      background: var(--white);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .beyond-text-card:hover {
@@ -588,7 +586,7 @@
     }
     @media (max-width: 680px) {
       .container { width: 90%; }
-      section { padding: 65px 0; }
+      section { padding: 48px 0; }
       .navbar { min-height: 65px; }
       .menu-toggle { display: block; }
       .nav-links {
