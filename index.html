@@ -836,47 +836,59 @@
         min-height: 165px;
       }
     }
-/* DESKTOP-LIKE MOBILE LAYOUT */
+
+/* BEYOND ACADEMICS - DESKTOP & MOBILE */
 @media (max-width: 680px) {
 
+  /* All Beyond Academics card grids */
+  .beyond-text-grid,
   .programme-grid,
   .course-grid,
   .award-grid {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 
+  /* Card spacing */
+  .beyond-text-card,
   .programme-card,
   .course-card,
   .award-card {
+    min-width: 0;
     padding: 14px;
   }
 
+  /* Images */
   .programme-image,
   .course-image {
+    width: 100%;
     height: 115px;
+    object-fit: cover;
   }
 
-  .programme-card h3,
-  .course-card h3,
-  .award-card h3 {
+  /* Card titles */
+  .beyond-text-card h3 {
     font-size: 13px;
     line-height: 1.4;
   }
 
-  .programme-card p,
-  .course-card p,
-  .award-card p {
+  /* Card descriptions */
+  .beyond-text-card p {
     font-size: 11px;
+    line-height: 1.5;
   }
 
+  /* Awards icons */
   .award-icon {
     width: 42px;
     height: 42px;
     font-size: 22px;
     margin-bottom: 12px;
   }
+
 }
+
   </style>
 </head>
 <body>
