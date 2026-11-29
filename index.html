@@ -836,7 +836,47 @@
         min-height: 165px;
       }
     }
+/* DESKTOP-LIKE MOBILE LAYOUT */
+@media (max-width: 680px) {
 
+  .programme-grid,
+  .course-grid,
+  .award-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .programme-card,
+  .course-card,
+  .award-card {
+    padding: 14px;
+  }
+
+  .programme-image,
+  .course-image {
+    height: 115px;
+  }
+
+  .programme-card h3,
+  .course-card h3,
+  .award-card h3 {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .programme-card p,
+  .course-card p,
+  .award-card p {
+    font-size: 11px;
+  }
+
+  .award-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+}
   </style>
 </head>
 <body>
