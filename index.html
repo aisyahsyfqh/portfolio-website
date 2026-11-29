@@ -268,39 +268,151 @@
     }
     .project-details.open { display: block; }
 
-    /* Education */
-    .education { background: var(--background); }
-    .timeline { margin-left: 8px; padding-left: 27px; border-left: 2px solid var(--soft-blue); }
-    .timeline-item {
-      position: relative;
-      margin-bottom: 14px;
-      padding: 21px 23px;
-      border-radius: 8px;
-      background: var(--white);
-    }
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      top: 26px;
-      left: -35px;
-      width: 13px;
-      height: 13px;
-      border: 3px solid var(--white);
-      border-radius: 50%;
-      background: var(--primary);
-    }
-    .period {
-      color: var(--primary);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-    }
-    .timeline-item h3, .experience-card h3 {
-      margin: 6px 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 19px;
-    }
-    .timeline-item p, .experience-card p { color: var(--muted); font-size: 13px; }
+   
+/* ==============================
+   EDUCATION SECTION
+============================== */
+
+.education {
+  background: var(--background);
+}
+
+/* Education Timeline */
+.timeline {
+  margin-left: 8px;
+  padding-left: 27px;
+  border-left: 2px solid var(--soft-blue);
+}
+
+/* Education Card */
+.timeline-item {
+  position: relative;
+  margin-bottom: 14px;
+  padding: 25px 27px;
+  border-radius: 10px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.timeline-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+/* Timeline Circle */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 30px;
+  left: -35px;
+  width: 13px;
+  height: 13px;
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+/* Education Content Layout */
+.education-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.education-details {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Study Period */
+.period {
+  display: block;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+
+/* Education Title */
+.education-details h3 {
+  margin: 6px 0 9px;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+/* Institution Details */
+.education-details p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Institution Logo */
+.education-logo {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-right: 5px;
+}
+
+/* Tablet Responsive */
+@media (max-width: 900px) {
+  .timeline-item {
+    padding: 22px;
+  }
+
+  .education-logo {
+    width: 78px;
+    height: 78px;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .timeline {
+    margin-left: 5px;
+    padding-left: 22px;
+  }
+
+  .timeline-item {
+    padding: 18px 15px;
+    margin-bottom: 13px;
+  }
+
+  .timeline-item::before {
+    left: -30px;
+    top: 25px;
+  }
+
+  .education-content {
+    gap: 12px;
+  }
+
+  .education-logo {
+    width: 58px;
+    height: 58px;
+    margin-right: 0;
+  }
+
+  .education-details h3 {
+    font-size: 16px;
+  }
+
+  .education-details p {
+    font-size: 12px;
+  }
+
+  .period {
+    font-size: 9px;
+  }
+}
+
 
 /* Experience */
 .experience { background: var(--white); }
@@ -543,18 +655,7 @@
       .beyond-image { height: 230px; }
       .beyond-category { margin-top: 38px; }
     }
-
-    /* Awards */
-    .awards { background: var(--white); }
-    .award-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-    .award-card { padding: 22px; border-radius: 8px; background: var(--background); }
-    .award-icon { margin-bottom: 10px; font-size: 25px; }
-    .award-card h3 { margin-bottom: 7px; font-size: 14px; }
-    .award-card p { color: var(--muted); font-size: 12px; }
-    .certificate-box { margin-top: 22px; padding: 20px; border-radius: 8px; background: var(--light-blue); }
-    .certificate-box p { color: var(--navy); font-size: 13px; }
-
-    /* Contact and footer */
+/* Contact and footer */
     .contact { background: var(--light-blue); text-align: center; }
     .contact .section-intro { margin: 0 auto 25px; }
     .contact-links {
@@ -617,6 +718,125 @@
       .beyond-category { margin-top: 38px; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
+
+    /* Programme and course cards */
+    .programme-grid,
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .programme-card,
+    .course-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .programme-image,
+    .course-image {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .programme-card h3,
+    .course-card h3 {
+      line-height: 1.45;
+      margin-bottom: 9px;
+    }
+
+    .programme-card p,
+    .course-card p {
+      flex: 1;
+    }
+
+    .programme-card .beyond-meta,
+    .course-card .beyond-meta {
+      margin-top: 16px;
+    }
+
+    /* Awards layout matching the reference design */
+    .awards-section {
+      margin-bottom: 0;
+    }
+
+    .award-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .award-card {
+      min-width: 0;
+      min-height: 175px;
+      padding: 25px 26px;
+      border-radius: 12px;
+      background: var(--light-blue);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .award-card:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .award-icon {
+      font-size: 25px;
+      line-height: 1;
+      margin-bottom: 22px;
+    }
+
+    .award-card h3 {
+      color: var(--navy);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .award-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    @media (max-width: 900px) {
+      .programme-grid,
+      .course-grid,
+      .award-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .programme-grid,
+      .course-grid,
+      .award-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .programme-image,
+      .course-image {
+        height: 215px;
+      }
+
+      .award-card {
+        min-height: 165px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -757,28 +977,63 @@
         </div>
       </div>
     </section>
+<!-- Education Section -->
+<section class="education" id="education">
+  <div class="container">
 
-    <!-- EDUCATION -->
-    <section class="education" id="education">
-      <div class="container">
-        <div class="section-label">02 / EDUCATION</div>
-        <h2 class="section-title">My Education</h2>
-        <div class="timeline">
-          <article class="timeline-item">
-            <span class="period">OCTOBER 2024 – JANUARY 2028 (EXPECTED)</span>
+    <div class="section-label">02 / EDUCATION</div>
+    <h2 class="section-title">My Education</h2>
+
+    <div class="timeline">
+
+      <!-- UMT -->
+      <article class="timeline-item">
+        <div class="education-content">
+
+          <div class="education-details">
+            <span class="period">
+              OCTOBER 2024 – JANUARY 2028 (EXPECTED)
+            </span>
+
             <h3>Bachelor of Computer Science (Mobile Computing)</h3>
+
             <p>Universiti Malaysia Terengganu (UMT)</p>
             <p>Status: Undergraduate</p>
-          </article>
-          <article class="timeline-item">
-            <span class="period">GRADUATED 2024</span>
-            <h3>Diploma in Business Information System</h3>
-            <p>Politeknik Sultan Haji Ahmad Shah (POLISAS)</p>
-          </article>
-        </div>
-      </div>
-    </section>
+          </div>
 
+          <img
+            src="images/umt.png"
+            alt="Universiti Malaysia Terengganu Logo"
+            class="education-logo"
+          >
+
+        </div>
+      </article>
+
+      <!-- POLISAS -->
+      <article class="timeline-item">
+        <div class="education-content">
+
+          <div class="education-details">
+            <span class="period">GRADUATED 2024</span>
+
+            <h3>Diploma in Business Information System</h3>
+
+            <p>Politeknik Sultan Haji Ahmad Shah (POLISAS)</p>
+          </div>
+
+          <img
+            src="images/polisas.png"
+            alt="POLISAS Logo"
+            class="education-logo"
+          >
+
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
    
 <!-- EXPERIENCE -->
 <section class="experience" id="experience">
@@ -863,8 +1118,7 @@
 
     <p class="section-intro">
       A collection of my co-curricular involvement,
-      programmes, activities, courses and experiences
-      beyond the classroom.
+      programmes, activities, courses and experiences.
     </p>
 
     <!-- 01 CO-CURRICULAR ACTIVITIES -->
@@ -951,148 +1205,142 @@
     <div class="beyond-category">
 
       <span class="beyond-number">02 / PROGRAMMES &amp; ACTIVITIES</span>
-
-      <h3 class="beyond-heading">
-        Programmes &amp; Activities
-      </h3>
-
+      <h3 class="beyond-heading">Programmes &amp; Activities</h3>
       <p class="beyond-description">
-        University programmes, events, competitions,
-        mobility experiences and other activities
+        University programmes, leadership activities,
+        community involvement and international experiences
         that I have participated in.
       </p>
 
-      <div class="beyond-text-grid">
+      <div class="beyond-text-grid programme-grid">
 
-        <!-- Add your programmes here -->
-        <article class="beyond-text-card">
-          <div class="beyond-icon">🌏</div>
-          <h3>Mobility Programme</h3>
-          <p>
-            Add the official programme name, destination,
-            organiser and your participation experience here.
-          </p>
-          <span class="beyond-meta">
-            Mobility Experience
-          </span>
+        <article class="beyond-text-card programme-card">
+          <img src="images/udinus.jpg" alt="International Mobility Programme at UDINUS" class="programme-image">
+          <h3>International Mobility Programme – UDINUS, Indonesia</h3>
+          <p>Participated in an international mobility programme, gaining exposure to a university environment in Indonesia.</p>
+          <span class="beyond-meta">Participant · Degree</span>
         </article>
 
-        <article class="beyond-text-card">
-          <div class="beyond-icon">🎓</div>
-          <h3>University Programmes</h3>
-          <p>
-            Add the university programmes, events and
-            activities that you have participated in.
-          </p>
-          <span class="beyond-meta">
-            University Activities
-          </span>
+        <article class="beyond-text-card programme-card">
+          <img src="images/rakanmuda.jpg" alt="Rakan Muda Empower Future Leader" class="programme-image">
+          <h3>Rakan Muda Empower Future Leader</h3>
+          <p>Assisted in planning and managing activities for a youth leadership development programme.</p>
+          <span class="beyond-meta">AJK Aktiviti · Degree</span>
         </article>
 
-        <article class="beyond-text-card">
-          <div class="beyond-icon">🤝</div>
-          <h3>Other Activities</h3>
-          <p>
-            Add other student activities, volunteering,
-            community programmes and events.
-          </p>
-          <span class="beyond-meta">
-            Participation
-          </span>
+        <article class="beyond-text-card programme-card">
+          <img src="images/jalinanmesra.jpg" alt="Majlis Jalinan Mesra UMT 2025/2026" class="programme-image">
+          <h3>Majlis Jalinan Mesra UMT 2025/2026</h3>
+          <p>Contributed to multimedia tasks and programme activities during the university event.</p>
+          <span class="beyond-meta">Biro Multimedia · Degree</span>
+        </article>
+
+        <article class="beyond-text-card programme-card">
+          <img src="images/pewariskarisma.jpg" alt="Program Pewaris Karisma" class="programme-image">
+          <h3>Program Pewaris Karisma</h3>
+          <p>Participated in a programme focused on student leadership, character and personal development.</p>
+          <span class="beyond-meta">Participant · Degree</span>
+        </article>
+
+        <article class="beyond-text-card programme-card">
+          <img src="images/bahagi-kasih.jpg" alt="Program Bahagi Kasih Permata" class="programme-image">
+          <h3>Program Bahagi Kasih Permata</h3>
+          <p>Supported a community welfare activity through the preparation and packing of contributions.</p>
+          <span class="beyond-meta">AJK Pembungkusan · Degree</span>
+        </article>
+
+        <article class="beyond-text-card programme-card">
+          <img src="images/kursus-organisasi.jpg" alt="Kursus Pengurusan dan Pemantapan Organisasi" class="programme-image">
+          <h3>Kursus Pengurusan dan Pemantapan Organisasi</h3>
+          <p>Carried out protocol-related responsibilities to support the organisation and coordination of the programme.</p>
+          <span class="beyond-meta">AJK Protokol · Degree</span>
         </article>
 
       </div>
     </div>
-
 
     <!-- 03 COURSES & TRAINING -->
     <div class="beyond-category">
 
       <span class="beyond-number">03 / COURSES &amp; TRAINING</span>
-
-      <h3 class="beyond-heading">
-        Courses &amp; Training
-      </h3>
-
+      <h3 class="beyond-heading">Courses &amp; Training</h3>
       <p class="beyond-description">
-        Workshops, seminars, technical courses and
-        learning experiences attended to improve
-        my knowledge and skills.
+        Workshops, seminars, technical courses and learning
+        experiences attended to improve my knowledge and skills.
       </p>
 
-      <div class="beyond-text-grid">
+      <div class="beyond-text-grid course-grid">
 
-        <article class="beyond-text-card">
-          <div class="beyond-icon">💻</div>
-          <h3>Java Warrior Programming Workshop</h3>
-          <p>
-            Participated in a programming workshop
-            focused on Java.
-          </p>
-          <span class="beyond-meta">
-            Technical Training
-          </span>
+        <article class="beyond-text-card course-card">
+          <img src="images/java-warrior.jpg" alt="Java Warrior Programming Seminar" class="course-image">
+          <h3>Java Warrior Programming Seminar</h3>
+          <p>Attended a programming seminar to gain additional exposure to Java programming and software development.</p>
+          <span class="beyond-meta">Seminar Participant</span>
         </article>
 
-        <!-- Duplicate this card for other courses -->
-        <article class="beyond-text-card">
-          <div class="beyond-icon">📚</div>
-          <h3>Additional Course</h3>
-          <p>
-            Replace this section with another course,
-            workshop or seminar that you attended.
-          </p>
-          <span class="beyond-meta">
-            Course &amp; Training
-          </span>
+        <article class="beyond-text-card course-card">
+          <img src="images/latihan-asas-apm.jpg" alt="Latihan Asas APM" class="course-image">
+          <h3>Latihan Asas APM</h3>
+          <p>Participated in basic training involving marching exercises and first aid skills.</p>
+          <span class="beyond-meta">Training · Diploma</span>
         </article>
 
-        <article class="beyond-text-card">
-          <div class="beyond-icon">🏅</div>
-          <h3>Professional Development</h3>
-          <p>
-            Add other verified training and
-            professional development experiences here.
-          </p>
-          <span class="beyond-meta">
-            Skills Development
-          </span>
+        <article class="beyond-text-card course-card">
+          <img src="images/metodologi-apm.jpg" alt="Kursus Metodologi APM" class="course-image">
+          <h3>Kursus Metodologi APM</h3>
+          <p>Gained knowledge in first aid, disaster control and safety management.</p>
+          <span class="beyond-meta">Training · Diploma</span>
+        </article>
+
+        <article class="beyond-text-card course-card">
+          <img src="images/sajian-banjir.jpg" alt="Kursus Sajian Ketika Banjir" class="course-image">
+          <h3>Kursus Sajian Ketika Banjir</h3>
+          <p>Learned basic food preparation during flood emergencies and disaster logistics management.</p>
+          <span class="beyond-meta">Training · Diploma</span>
+        </article>
+
+        <article class="beyond-text-card course-card">
+          <img src="images/bakal-pegawai-apm.jpg" alt="Kursus Bakal Pegawai APM" class="course-image">
+          <h3>Kursus Bakal Pegawai APM</h3>
+          <p>Participated in a preparatory course for prospective Civil Defence officers.</p>
+          <span class="beyond-meta">Training · Diploma</span>
+        </article>
+
+        <article class="beyond-text-card course-card">
+          <img src="images/rekreasi-luar.jpg" alt="Kursus Asas Rekreasi Luar" class="course-image">
+          <h3>Kursus Asas Rekreasi Luar Peringkat Negeri Pahang</h3>
+          <p>Participated in outdoor recreation training covering camping, knots, survival and safety management.</p>
+          <span class="beyond-meta">Training · Diploma</span>
         </article>
 
       </div>
     </div>
 
-
     <!-- 04 AWARDS & ACHIEVEMENTS -->
-    <div class="beyond-category">
+    <div class="beyond-category awards-section">
 
       <span class="beyond-number">04 / AWARDS &amp; ACHIEVEMENTS</span>
-
-      <h3 class="beyond-heading">
-        Awards &amp; Achievements
-      </h3>
-
+      <h3 class="beyond-heading">Awards &amp; Achievements</h3>
       <p class="beyond-description">
-        Recognition and achievements throughout
-        my academic and co-curricular journey.
+        Recognition and achievements throughout my academic and co-curricular journey.
       </p>
 
-      <div class="beyond-awards">
+      <div class="award-grid">
 
-        <article class="beyond-award">
-          <div class="award-icon">🏆</div>
+        <article class="award-card">
+          <div class="award-icon" aria-hidden="true">🏆</div>
           <h3>Gold Award Recipient</h3>
           <p>Innovation Project Competition</p>
         </article>
 
-        <article class="beyond-award">
-          <div class="award-icon">🥉</div>
+        <article class="award-card">
+          <div class="award-icon" aria-hidden="true">🥉</div>
           <h3>Bronze Award Recipient</h3>
           <p>Innovation Product Launching</p>
         </article>
 
-        <article class="beyond-award">
-          <div class="award-icon">🥇</div>
+        <article class="award-card">
+          <div class="award-icon" aria-hidden="true">🥇</div>
           <h3>First Place Recipient</h3>
           <p>English Fun Season Competition</p>
         </article>
@@ -1103,9 +1351,8 @@
   </div>
 </section>
 
-
-    <!-- CONTACT -->
-    <section class="contact" id="contact">
+<!-- CONTACT: kept outside the Beyond Academics container so its background spans full width -->
+<section class="contact" id="contact">
       <div class="container">
         <div class="section-label">05 / LET'S CONNECT</div>
         <h2 class="section-title">Good experiences begin with a conversation.</h2>
