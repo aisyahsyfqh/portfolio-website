@@ -729,6 +729,59 @@
       .beyond-category { margin-top: 38px; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
+    /* PROGRAMMES & ACTIVITIES GRID */
+.programme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.programme-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.programme-image {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.programme-card h3 {
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.programme-card p {
+  line-height: 1.7;
+  flex-grow: 1;
+}
+
+.programme-card .beyond-meta {
+  margin-top: 16px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .programme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .programme-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .programme-image {
+    height: 210px;
+  }
+}
   </style>
 </head>
 <body>
@@ -1096,60 +1149,142 @@
     <!-- 02 PROGRAMMES & ACTIVITIES -->
     <div class="beyond-category">
 
-      <span class="beyond-number">02 / PROGRAMMES &amp; ACTIVITIES</span>
+  <span class="beyond-number">02 / PROGRAMMES &amp; ACTIVITIES</span>
 
-      <h3 class="beyond-heading">
-        Programmes &amp; Activities
-      </h3>
+  <h3 class="beyond-heading">
+    Programmes &amp; Activities
+  </h3>
 
-      <p class="beyond-description">
-        University programmes, events, competitions,
-        mobility experiences and other activities
-        that I have participated in.
+  <p class="beyond-description">
+    University programmes, leadership activities,
+    community involvement and international experiences
+    that I have participated in.
+  </p>
+
+  <div class="beyond-text-grid programme-grid">
+
+    <!-- 1. International Mobility Programme -->
+    <article class="beyond-text-card programme-card">
+      <img
+        src="images/udinus.jpg"
+        alt="International Mobility Programme at UDINUS"
+        class="programme-image"
+      >
+
+      <h3>International Mobility Programme – UDINUS, Indonesia</h3>
+
+      <p>
+        Participated in an international mobility programme,
+        gaining exposure to a university environment in Indonesia.
       </p>
 
-      <div class="beyond-text-grid">
+      <span class="beyond-meta">
+        Participant · Degree
+      </span>
+    </article>
 
-        <!-- Add your programmes here -->
-        <article class="beyond-text-card">
-          <div class="beyond-icon">🌏</div>
-          <h3>Mobility Programme</h3>
-          <p>
-            Add the official programme name, destination,
-            organiser and your participation experience here.
-          </p>
-          <span class="beyond-meta">
-            Mobility Experience
-          </span>
-        </article>
+    <!-- 2. Rakan Muda Empower Future Leader -->
+    <article class="beyond-text-card programme-card">
+      <img
+        src="images/rakanmuda.jpg"
+        alt="Rakan Muda Empower Future Leader"
+        class="programme-image"
+      >
 
-        <article class="beyond-text-card">
-          <div class="beyond-icon">🎓</div>
-          <h3>University Programmes</h3>
-          <p>
-            Add the university programmes, events and
-            activities that you have participated in.
-          </p>
-          <span class="beyond-meta">
-            University Activities
-          </span>
-        </article>
+      <h3>Rakan Muda Empower Future Leader</h3>
 
-        <article class="beyond-text-card">
-          <div class="beyond-icon">🤝</div>
-          <h3>Other Activities</h3>
-          <p>
-            Add other student activities, volunteering,
-            community programmes and events.
-          </p>
-          <span class="beyond-meta">
-            Participation
-          </span>
-        </article>
+      <p>
+        Assisted in planning and managing activities
+        for a youth leadership development programme.
+      </p>
 
-      </div>
-    </div>
+      <span class="beyond-meta">
+        AJK Aktiviti · Degree
+      </span>
+    </article>
 
+    <!-- 3. Majlis Jalinan Mesra UMT -->
+    <article class="beyond-text-card programme-card">
+      <img
+        src="images/jalinanmesra.jpg"
+        alt="Majlis Jalinan Mesra UMT 2025/2026"
+        class="programme-image"
+      >
+
+      <h3>Majlis Jalinan Mesra UMT 2025/2026</h3>
+
+      <p>
+        Contributed to multimedia tasks and programme
+        activities during the university event.
+      </p>
+
+      <span class="beyond-meta">
+        Biro Multimedia · Degree
+      </span>
+    </article>
+
+    <!-- 4. Program Pewaris Karisma -->
+    <article class="beyond-text-card programme-card">
+      <img
+        src="images/pewariskarisma.jpg"
+        alt="Program Pewaris Karisma"
+        class="programme-image"
+      >
+
+      <h3>Program Pewaris Karisma</h3>
+
+      <p>
+        Participated in a programme focused on student
+        leadership, character and personal development.
+      </p>
+
+      <span class="beyond-meta">
+        Participant · Degree
+      </span>
+    </article>
+
+    <!-- 5. Program Bahagi Kasih Permata -->
+    <article class="beyond-text-card programme-card">
+      <img
+        src="images/bahagi-kasih.jpg"
+        alt="Program Bahagi Kasih Permata"
+        class="programme-image"
+      >
+
+      <h3>Program Bahagi Kasih Permata</h3>
+
+      <p>
+        Supported a community welfare activity through
+        the preparation and packing of contributions.
+      </p>
+
+      <span class="beyond-meta">
+        AJK Pembungkusan · Degree
+      </span>
+    </article>
+
+    <!-- 6. Kursus Pengurusan dan Pemantapan Organisasi -->
+    <article class="beyond-text-card programme-card">
+      <img
+        src="images/kursus-organisasi.jpg"
+        alt="Kursus Pengurusan dan Pemantapan Organisasi"
+        class="programme-image"
+      >
+
+      <h3>Kursus Pengurusan dan Pemantapan Organisasi</h3>
+
+      <p>
+        Carried out protocol-related responsibilities
+        to support the organisation and coordination of the programme.
+      </p>
+
+      <span class="beyond-meta">
+        AJK Protokol · Degree
+      </span>
+    </article>
+
+  </div>
+</div>
 
     <!-- 03 COURSES & TRAINING -->
     <div class="beyond-category">
